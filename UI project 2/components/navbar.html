@@ -1,0 +1,92 @@
+<nav class="main-navbar">
+    <ul class="nav-links">
+        <li>
+            <a href="/index.html" class="nav-link">
+                <i class="fas fa-th-large"></i> Dashboard
+            </a>
+        </li>
+        <li>
+            <a href="/pages/opportunities.html" class="nav-link">
+                <i class="fas fa-trophy"></i> Hackathon
+            </a>
+        </li>
+        <li>
+            <a href="/pages/learning.html" class="nav-link">
+                <i class="fas fa-book-open"></i> Roadmaps
+            </a>
+        </li>
+        <li>
+            <a href="/pages/productivity.html" class="nav-link">
+                <i class="fas fa-check-square"></i> Productivity
+            </a>
+        </li>
+        <li>
+            <a href="/pages/community.html" class="nav-link">
+                <i class="fas fa-users"></i> Community
+            </a>
+        </li>
+        <li>
+            <a href="/pages/leaderboard.html" class="nav-link">
+                <i class="fas fa-award"></i> Leaderboard
+            </a>
+        </li>
+        <li>
+            <a href="/pages/profile.html" class="nav-link">
+                <i class="fas fa-user"></i> Profile
+            </a>
+        </li>
+        <li>
+            <button>Logout</button>
+        </li>
+    </ul>
+</nav>
+
+<style>
+    .main-navbar {
+        display: flex;
+        justify-content: center;
+    }
+
+    .nav-links {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        list-style: none;
+    }
+
+    .nav-link {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        padding: 8px 16px;
+        border-radius: 30px;
+        text-decoration: none;
+        color: var(--text-muted);
+        font-weight: 500;
+        font-size: 14px;
+        transition: var(--transition);
+    }
+
+    .nav-link i {
+        font-size: 16px;
+    }
+
+    .nav-link:hover {
+        color: #888891
+    }
+
+    .nav-link.active {
+        background: linear-gradient(90deg, rgba(42, 82, 190, 1) 30%, rgba(32, 115, 199, 1) 54%);
+        color: #ffffff;
+    }
+
+    button {
+        height: 40px;
+        width: 75px;
+        border-radius: 10px;
+        border: none;
+        background: linear-gradient(90deg, rgba(42, 82, 190, 1) 30%, rgba(32, 115, 199, 1) 54%);
+        color: #ffffff;
+        font-size: 15px;
+    }
+</style>

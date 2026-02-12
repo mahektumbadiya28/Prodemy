@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Community | Prodemy</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <div id="header-placeholder"></div>
+
+    <script src="../js/auth.js"></script>
+    <script src="../js/main.js"></script>
+
+    <main class="container fade-in">
+        <div class="community-layout">
+            <!-- Feed -->
+            <section class="community-feed">
+                <div class="feed-header">
+                    <h1>Community Feed</h1>
+                    <div class="feed-actions">
+                        <button class="tab-btn active">Trending</button>
+                        <button class="tab-btn">Latest</button>
+                    </div>
+                </div>
+
+                <div class="create-post glass-card">
+                    <div class="user-avatar">
+                        <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=Alex" alt="Me" class="avatar">
+                    </div>
+                    <input type="text" placeholder="Share your learning progress or ask a question...">
+                    <button class="btn btn-primary">Post</button>
+                </div>
+
+                <!-- Post 1 -->
+                <div class="glass-card post-card">
+                    <div class="post-header">
+                        <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=Sarah" alt="Sarah"
+                            class="user-avatar avatar">
+                        <div class="post-user-info">
+                            <h4>Sarah Chen</h4>
+                            <span>2 hours ago • <i class="fas fa-tag"></i> Web Dev</span>
+                        </div>
+                        <button class="more-btn"><i class="fas fa-ellipsis-h"></i></button>
+                    </div>
+                    <div class="post-content">
+                        <p>Just finished the 'Advanced React Patterns' module! 🚀 The section on Compound Components was
+                            a real eye-opener. Anyone else working through the Frontend Mastery roadmap?</p>
+                    </div>
+                    <div class="post-actions">
+                        <button class="action-btn"><i class="far fa-heart"></i> 24</button>
+                        <button class="action-btn"><i class="far fa-comment"></i> 8</button>
+                        <button class="action-btn"><i class="far fa-share-square"></i> Share</button>
+                    </div>
+                </div>
+
+                <!-- Post 2 -->
+                <div class="glass-card post-card">
+                    <div class="post-header">
+                        <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=James" alt="James"
+                            class="user-avatar avatar">
+                        <div class="post-user-info">
+                            <h4>James Wilson</h4>
+                            <span>5 hours ago • <i class="fas fa-tag"></i> DSA</span>
+                        </div>
+                    </div>
+                    <div class="post-content">
+                        <p>Struggling with Dynamic Programming problems lately. Does anyone have good visualizations for
+                            the 'Knapsack Problem'? I find it hard to grasp the state transitions.</p>
+                    </div>
+                    <div class="post-actions">
+                        <button class="action-btn"><i class="far fa-heart"></i> 12</button>
+                        <button class="action-btn"><i class="far fa-comment"></i> 15</button>
+                        <button class="action-btn"><i class="far fa-share-square"></i> Share</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Sidebar -->
+            <aside class="community-sidebar">
+                <div class="glass-card groups-card">
+                    <h3>Study Groups</h3>
+                    <div class="group-list">
+                        <div class="group-item">
+                            <div class="group-icon">#</div>
+                            <div class="group-info">
+                                <h4>React Ninjas</h4>
+                                <span>1.2k members</span>
+                            </div>
+                        </div>
+                        <div class="group-item">
+                            <div class="group-icon">#</div>
+                            <div class="group-info">
+                                <h4>LeetCode Daily</h4>
+                                <span>850 members</span>
+                            </div>
+                        </div>
+                        <div class="group-item">
+                            <div class="group-icon">#</div>
+                            <div class="group-info">
+                                <h4>Cloud Architecture</h4>
+                                <span>420 members</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="glass-card events-card" style="margin-top:24px">
+                    <h3>Community Events</h3>
+                    <div class="mini-event">
+                        <div class="mini-date">Today</div>
+                        <div class="mini-info">
+                            <h4>Weekly Sync-up</h4>
+                            <p>8:00 PM • Discord</p>
+                        </div>
+                    </div>
+                </div>
+            </aside>
+        </div>
+    </main>
+
+    <div id="footer-placeholder"></div>
+
+    <style>
+        .community-layout {
+            display: grid;
+            grid-template-columns: 1fr 300px;
+            gap: 40px;
+            padding-top: 40px;
+        }
+
+        .feed-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 24px;
+        }
+
+        .feed-header h1 {
+            font-size: 32px;
+        }
+
+        .tab-btn {
+            background: none;
+            border: none;
+            color: var(--text-muted);
+            padding: 10px 16px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 14px;
+            position: relative;
+        }
+
+        .tab-btn.active {
+            color: var(--primary);
+        }
+
+        .tab-btn.active::after {
+            content: '';
+            position: absolute;
+            bottom: -1px;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: var(--primary);
+        }
+
+        .create-post {
+            display: flex;
+            gap: 16px;
+            align-items: center;
+            padding: 16px;
+            margin-bottom: 24px;
+        }
+
+        .user-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: var(--primary-light);
+        }
+
+        .create-post input {
+            flex: 1;
+            background: var(--surface-light);
+            border: 1px solid var(--glass-border);
+            border-radius: var(--radius-sm);
+            padding: 10px 16px;
+            color: var(--text);
+            outline: none;
+        }
+
+        .post-card {
+            margin-bottom: 24px;
+        }
+
+        .post-header {
+            display: flex;
+            gap: 12px;
+            align-items: center;
+            margin-bottom: 16px;
+        }
+
+        .post-user-info h4 {
+            font-size: 15px;
+            margin-bottom: 2px;
+            font-weight: 700;
+        }
+
+        .post-user-info span {
+            font-size: 12px;
+            color: var(--text-muted);
+        }
+
+        .more-btn {
+            margin-left: auto;
+            background: none;
+            border: none;
+            color: var(--text-muted);
+            cursor: pointer;
+        }
+
+        .post-content {
+            margin-bottom: 20px;
+            line-height: 1.6;
+            color: var(--text);
+        }
+
+        .post-actions {
+            display: flex;
+            gap: 20px;
+            border-top: 1px solid var(--glass-border);
+            padding-top: 16px;
+        }
+
+        .action-btn {
+            background: none;
+            border: none;
+            color: var(--text-muted);
+            font-size: 14px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            transition: var(--transition);
+        }
+
+        .action-btn:hover {
+            color: var(--primary);
+        }
+
+        .group-list {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+            margin-top: 20px;
+        }
+
+        .group-item {
+            display: flex;
+            gap: 12px;
+            align-items: center;
+            cursor: pointer;
+        }
+
+        .group-icon {
+            width: 32px;
+            height: 32px;
+            background: var(--primary-light);
+            border-radius: var(--radius-sm);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        .group-info h4 {
+            font-size: 14px;
+            margin-bottom: 2px;
+        }
+
+        .group-info span {
+            font-size: 11px;
+            color: var(--text-muted);
+        }
+
+        .mini-event {
+            display: flex;
+            gap: 12px;
+            margin-top: 16px;
+        }
+
+        .mini-date {
+            font-size: 11px;
+            font-weight: 700;
+            color: var(--primary);
+            text-transform: uppercase;
+        }
+
+        .mini-info h4 {
+            font-size: 13px;
+            margin-bottom: 2px;
+        }
+
+        .mini-info p {
+            font-size: 11px;
+            color: var(--text-muted);
+        }
+
+        @media (max-width: 1024px) {
+            .community-layout {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</body>
+
+</html>
