@@ -17,6 +17,7 @@ body {
 }
 
 /* Navbar */
+
 .navbar {
     display: flex;
     justify-content: space-between;
@@ -47,7 +48,7 @@ body {
     background: #2A52BE;
     transform: scaleX(0);
     transform-origin: left;
-    transition: transform 0.3s ease;
+    transition: transform 0.5s ease;
 }
 
 .nav-links a:hover::after {
@@ -110,6 +111,7 @@ body {
 }
 
 /* Hero */
+
 .hero {
     text-align: center;
     padding: 40px 10%;
@@ -129,7 +131,7 @@ body {
 }
 
 .hero p {
-    max-width: 700px;
+    max-width: 1000px;
     margin: auto;
     color: #111111;
     font-size: 20px;
@@ -147,6 +149,12 @@ body {
     padding: 10px;
     border: none;
     border-radius: 10px;
+    font-size: 15px;
+    font-weight: 550;
+}
+
+.hero-buttons .btn:hover {
+    cursor: pointer;
 }
 
 .hero-buttons .btn-o {
@@ -155,6 +163,10 @@ body {
     border-radius: 10px;
     font-size: 15px;
     width: 8rem;
+}
+
+.hero-buttons .btn-o:hover {
+    cursor: pointer;
 }
 
 .tag, .section-tag {
@@ -171,6 +183,7 @@ body {
 }
 
 /* Stats */
+
 .stats {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
@@ -189,7 +202,12 @@ body {
     font-size: 45px; 
 }
 
+.stat-box p {
+    color: #f5f5f7;
+}
+
 /* Features */
+
 .features {
     padding: 40px 8%;
     text-align: center;
@@ -223,12 +241,21 @@ body {
     transition: 0.3s;
 }
 
+.card p {
+    margin-top: 15px;
+}
+
+.card h3 {
+    font-size: 19px;
+}
+
 .card:hover {
     transform: translateY(-5px);
     border-color: #10b981;
 }
 
 /* CTA */
+
 .cta {
     padding: 60px 8%;
     text-align: center;
@@ -251,6 +278,7 @@ body {
 }
 
 /* Footer */
+
 .footer {
     padding: 80px 8%;
     border-top: 1px solid #2A52BE;
@@ -267,6 +295,7 @@ body {
     color: #111111;
     text-decoration: none;
     margin-top: 10px;
+    font-size: 18px;
 }
 
 .footer-grid img {
@@ -275,13 +304,17 @@ body {
 
 .footer-grid p {
     color: #2A52BE;
+    margin-top: 18px;
+    font-size: 18px;
 }
 
 .footer-grid h4 {
     color: #2A52BE;
+    font-size: 20px;
 }
 
-/* Responsive */
+/* Responsiveness */
+
 @media (max-width: 768px) {
     .nav-links,
     .nav-buttons {
