@@ -18,6 +18,7 @@ body {
 
 /* Navbar */
 
+/* Navbar */
 .navbar {
     display: flex;
     justify-content: space-between;
@@ -29,6 +30,17 @@ body {
     border-bottom: 2px solid #2A52BE;
 }
 
+/* Logo */
+.logo img {
+    height: 55px;
+}
+
+/* Nav Links */
+.nav-links {
+    display: flex;
+    gap: 30px;
+}
+
 .nav-links a {
     position: relative;
     color: #2A52BE;
@@ -38,6 +50,7 @@ body {
     padding-bottom: 5px;
 }
 
+/* Underline Animation */
 .nav-links a::after {
     content: "";
     position: absolute;
@@ -48,66 +61,54 @@ body {
     background: #2A52BE;
     transform: scaleX(0);
     transform-origin: left;
-    transition: transform 0.5s ease;
+    transition: transform 0.4s ease;
 }
 
 .nav-links a:hover::after {
     transform: scaleX(1);
 }
 
-.logo {
-    font-weight: 700;
-    font-size: 20px;
-}
-
-.logo img {
-    height: 55px;
-}
-
-.nav-links {
-    display: flex;
-    gap: 30px;
-}
-
-.nav-links a {
-    color: #2A52BE;
-    text-decoration: none;
-    font-size: 18px;
-    font-weight: 550;
-}
-
 .nav-links a:hover {
     color: #2073C7;
 }
 
+/* Buttons */
 .nav-buttons {
     display: flex;
     gap: 15px;
 }
 
-.btn-primary {
-    background: linear-gradient(90deg, rgba(42, 82, 190, 1) 30%, rgba(32, 115, 199, 1) 54%);
-    border: none;
+.btn-primary,
+.btn-outline {
+    display: inline-block;
+    text-decoration: none;
+    text-align: center;
     padding: 12px 22px;
     border-radius: 10px;
-    color: #fff;
-    cursor: pointer;
     font-weight: 600;
-    font-size: 18px;
+    cursor: pointer;
 }
 
-.btn-outline {
-    background: transparent;
-    border: 1px solid #2A52BE;
-    padding: 12px 22px;
-    border-radius: 10px;
-    color: #2A52BE;
-    cursor: pointer;
+/* Primary Button */
+.btn-primary {
+    background: linear-gradient(90deg, #2A52BE 30%, #2073C7 54%);
+    color: #fff;
     font-size: 16px;
+    border: none;
 }
 
 .btn-primary:hover {
     opacity: 0.9;
+    transform: translateY(-2px);
+    transition: 0.3s ease;
+}
+
+/* Outline Button */
+.btn-outline {
+    background: transparent;
+    border: 1px solid #2A52BE;
+    color: #2A52BE;
+    font-size: 16px;
 }
 
 /* Hero */
