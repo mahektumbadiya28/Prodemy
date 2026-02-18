@@ -245,6 +245,14 @@ form.sign-in-form {
     transform: translateX(800px);
 }
 
+.password-error {
+    color: red;
+    font-size: 0.9rem;
+    margin-top: 5px;
+    margin-bottom: 10px;
+    display: none;
+}
+
 /* ANIMATION */
 
 .container.sign-up-mode:before {
