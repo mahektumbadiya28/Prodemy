@@ -103,6 +103,13 @@ body {
     transition: 0.3s ease;
 }
 
+.hamburger {
+    color: #2A52BE;
+    display: none;
+    font-size: 28px;
+    font-weight: 600;
+}
+
 /* Outline Button */
 .btn-outline {
     background: transparent;
@@ -325,6 +332,7 @@ body {
     .hamburger {
         display: block;
         cursor: pointer;
+        color: #2A52BE;
     }
 
     .hero h1 {

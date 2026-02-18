@@ -1,11 +1,31 @@
-const wrapper = document.querySelector(".wrapper");
-const registerLink = document.querySelector(".register-link");
-const loginLink = document.querySelector(".login-link");
+const sign_in_btn = document.querySelector("#sign-in-btn");
+const sign_up_btn = document.querySelector("#sign-up-btn");
+const container = document.querySelector(".container");
 
-registerLink.onclick = () => {
-  wrapper.classList.add("active");
+sign_up_btn.addEventListener("click", () => {
+  container.classList.add("sign-up-mode");
+});
+
+sign_in_btn.addEventListener("click", () => {
+  container.classList.remove("sign-up-mode");
+});
+
+const togglePassword = (toggleId, passwordId) => {
+  const toggleIcon = document.querySelector(toggleId);
+  const passwordField = document.querySelector(passwordId);
+
+  if (toggleIcon && passwordField) {
+    toggleIcon.addEventListener("click", () => {
+      const type =
+        passwordField.getAttribute("type") === "password" ? "text" : "password";
+      passwordField.setAttribute("type", type);
+
+      toggleIcon.classList.toggle("fa-eye");
+      toggleIcon.classList.toggle("fa-eye-slash");
+    });
+  }
 };
 
-loginLink.onclick = () => {
-  wrapper.classList.remove("active");
-};
+togglePassword("#toggle-login-password", "#login-password");
+
+togglePassword("#toggle-signup-password", "#signup-password");
