@@ -18,12 +18,12 @@
             <div class="signin-signup">
 
                 <!-- LOGIN FORM -->
-                <form action="/templates/After_Login.html" class="sign-in-form">
+                <form class="sign-in-form" id="login-form">
                     <h2 class="title">Log In</h2>
 
                     <div class="input-field">
                         <i class="bi bi-person-fill"></i>
-                        <input type="text" placeholder="Username" />
+                        <input type="text" id="login-email" placeholder="Email" required />
                     </div>
 
                     <div class="input-field">
@@ -37,17 +37,17 @@
 
 
                 <!-- SIGN UP FORM -->
-                <form action="/templates/login.html" class="sign-up-form">
+                <form class="sign-up-form" id="signup-form">
                     <h2 class="title">Sign Up</h2>
 
                     <div class="input-field">
                         <i class="bi bi-person-fill"></i>
-                        <input type="text" placeholder="Username" />
+                        <input type="text" id="signup-name" placeholder="Username" required />
                     </div>
 
                     <div class="input-field">
                         <i class="bi bi-envelope-fill"></i>
-                        <input type="email" placeholder="Email" />
+                        <input type="email" id="signup-email" placeholder="Email" required />
                     </div>
 
                     <!-- Password -->
@@ -63,7 +63,7 @@
                         <input type="password" id="confirm-password" placeholder="Confirm Password" required />
                         <i class="bi bi-eye-slash-fill" id="toggle-confirm-password" style="cursor:pointer;"></i>
                     </div>
-                    
+
                     <!-- Error Message -->
                     <p id="password-error" class="password-error"></p>
 

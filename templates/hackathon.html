@@ -10,29 +10,13 @@
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
     <link rel="icon" type="image/x-icon" sizes="16x16" href="/Logo/Prodemy SVG.png">
+    <script src="/JS/auth-check.js"></script>
 </head>
 
 <body>
 
-    <!-- Navbar -->
-    <header class="navbar">
-        <div class="logo">
-            <div class="logo-box"></div>
-            <a href="/Home Page/home.html"><img src="/Logo/Prodemy Background Remove Logo.png" alt=""></a>
-        </div>
-
-        <nav>
-            <a href="/templates/dashboard.html"><i class="bi bi-grid"></i> Dashboard</a>
-            <a href="/templates/hackathon.html" class="active"><i class="bi bi-trophy"></i> Hackathon</a>
-            <a href="/templates/roadmaps.html"><i class="bi bi-book"></i> Roadmaps</a>
-            <a href="/templates/productivity.html"><i class="bi bi-check2-square"></i> Productivity</a>
-            <a href="/templates/community.html"><i class="bi bi-people"></i> Community</a>
-            <a href="/templates/leaderboard.html"><i class="bi bi-award"></i> Leaderboard</a>
-            <a href="/templates/profile.html"><i class="bi bi-person"></i> Profile</a>
-        </nav>
-
-        <button class="logout-btn">Logout</button>
-    </header>
+    <!-- Navbar placeholder -->
+    <div id="header-placeholder"></div>
 
     <!-- Page Header -->
     <section class="page-header">
@@ -66,22 +50,13 @@
     </section>
 
     <!-- Cards -->
-    <section class="cards-container">
+    <section class="cards-container" id="cards">
+        <script>
+            fetch("/hackathons")
+                .then(res => res.json())
+                .then(data => console.log("Hackathons:", data));
+        </script>
 
-        <div class="card" data-type="hackathon">
-            <span class="tag hackathon">HACKATHON</span>
-            <h3>HackMIT 2025</h3>
-            <p>Premier student hackathon focused on building innovative tech solutions.</p>
-            <div class="details">
-                <span><i class="bi bi-calendar"></i> Dec 15-17, 2025</span>
-                <span><i class="bi bi-geo-alt"></i> MIT, Boston</span>
-                <span><i class="bi bi-people"></i> 1000+ participants</span>
-            </div>
-            <div class="card-footer">
-                <span class="deadline">5 days left</span>
-                <button>View Details</button>
-            </div>
-        </div>
 
         <div class="card" data-type="certificate">
             <span class="tag certificate">CERTIFICATE</span>
@@ -116,6 +91,7 @@
     </section>
 
     <script src="/JS/hackathon.js"></script>
+    <script src="/JS/header-loader.js"></script>
 </body>
 
 </html>
