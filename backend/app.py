@@ -29,6 +29,7 @@ posts_collection = db["posts"]
 comments_collection = db["comments"]
 events_collection = db["events"]          # hackathons
 contact_collection = db["contact_requests"]
+connections_collection = db["connections"]
 
 print("✅ MongoDB connected successfully")
 
@@ -150,11 +151,14 @@ def leaderboard():
 # ─────────────────────────────────────────────────────────────
 @app.route('/community/posts', methods=['GET'])
 def get_posts():
-    # Fetch posts, optionally sort by created_at
+    # Get optional requesting user for liked state
+    requesting_user_id = request.args.get("user_id", "")
+
+    # Fetch posts sorted by newest first
     posts = list(posts_collection.find().sort("created_at", -1))
-    
-    # Enrich posts with user details and default structure
+
     for post in posts:
+        # Enrich with author info
         user = users_collection.find_one({"_id": post["user_id"]})
         if user:
             post["userName"] = user.get("username", "Unknown User")
@@ -162,19 +166,28 @@ def get_posts():
         else:
             post["userName"] = "Unknown User"
             post["userInitials"] = "UU"
-            
+
+        # Ensure liked_by array exists (backwards compat)
+        if "liked_by" not in post:
+            post["liked_by"] = []
+
         # Ensure comments array exists
         if "comments" not in post:
             post["comments"] = []
-            
-        # Format comments if present
+
+        # Compute counts and user_liked flag
+        post["like_count"]    = len(post["liked_by"])
+        post["comment_count"] = len(post["comments"])
+        post["user_liked"]    = requesting_user_id in [str(uid) for uid in post["liked_by"]]
+
+        # Format comments with author name
         for c in post["comments"]:
-            cuser = users_collection.find_one({"_id": ObjectId(c["user_id"])})
-            if cuser:
-                c["userName"] = cuser.get("username", "Unknown User")
-            else:
+            try:
+                cuser = users_collection.find_one({"_id": ObjectId(c["user_id"])})
+                c["userName"] = cuser.get("username", "Unknown User") if cuser else "Unknown User"
+            except Exception:
                 c["userName"] = "Unknown User"
-                
+
     return jsonify(mongo_to_json(posts))
 
 
@@ -213,6 +226,46 @@ def add_comment(post_id):
     )
     
     return jsonify({"message": "Comment added"}), 201
+
+@app.route('/community/posts/<post_id>/like', methods=['POST'])
+def toggle_like(post_id):
+    data = request.get_json()
+    user_id = data.get("user_id") if data else None
+
+    if not user_id:
+        return jsonify({"message": "user_id required"}), 400
+
+    try:
+        post = posts_collection.find_one({"_id": ObjectId(post_id)})
+        if not post:
+            return jsonify({"message": "Post not found"}), 404
+
+        liked_by = post.get("liked_by", [])
+        already_liked = user_id in [str(uid) for uid in liked_by]
+
+        if already_liked:
+            # Unlike: remove user from liked_by
+            posts_collection.update_one(
+                {"_id": ObjectId(post_id)},
+                {"$pull": {"liked_by": user_id}}
+            )
+            liked = False
+        else:
+            # Like: add user to liked_by
+            posts_collection.update_one(
+                {"_id": ObjectId(post_id)},
+                {"$addToSet": {"liked_by": user_id}}
+            )
+            liked = True
+
+        # Return fresh count
+        updated_post = posts_collection.find_one({"_id": ObjectId(post_id)})
+        like_count = len(updated_post.get("liked_by", []))
+
+        return jsonify({"liked": liked, "like_count": like_count}), 200
+
+    except Exception as e:
+        return jsonify({"message": str(e)}), 400
 
 # ─────────────────────────────────────────────────────────────
 # ROADMAPS
@@ -292,7 +345,7 @@ def manage_task(task_id):
     return jsonify({"message": "Task updated"})
 
 # ─────────────────────────────────────────────────────────────
-# PROFILE
+# PROFILE & CONNECTIONS
 # ─────────────────────────────────────────────────────────────
 @app.route('/profile/<user_id>', methods=['GET'])
 def get_profile(user_id):
@@ -302,6 +355,26 @@ def get_profile(user_id):
             return jsonify({"message": "User not found"}), 404
             
         profile = profiles_collection.find_one({"user_id": ObjectId(user_id)}) or {}
+        
+        connection_status = "none"
+        if viewer_id and viewer_id != user_id:
+            try:
+                # Check for any connection between viewer and this profile
+                conn = connections_collection.find_one({
+                    "$or": [
+                        {"requester_id": ObjectId(viewer_id), "recipient_id": ObjectId(user_id)},
+                        {"requester_id": ObjectId(user_id), "recipient_id": ObjectId(viewer_id)}
+                    ]
+                })
+                if conn:
+                    if conn["status"] == "accepted":
+                        connection_status = "accepted"
+                    elif conn["requester_id"] == ObjectId(viewer_id):
+                        connection_status = "pending_sent"
+                    else:
+                        connection_status = "pending_received"
+            except Exception:
+                pass
         
         # Merge basic user data with extended profile data
         return jsonify({
